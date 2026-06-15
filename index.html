@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Começo do Zero PRF · O manual do concurseiro iniciante</title>
+<meta name="description" content="Em uma tarde você entende o concurso da PRF inteiro — do edital à farda. Kit de 4 ferramentas visuais + micro-aulas do Delegado Fábio Silva, feito para quem está começando do absoluto zero.">
+
+<!-- ====================================================================
+     PONTOS DE TROCA RÁPIDA (teste A/B de preço por isolamento)
+     1) PREÇO ...... busque por  data-price  (1 lugar: oferta)
+     2) CHECKOUT ... busque por  data-checkout  (todos os botões de compra)
+     Troque só estes dois para gerar uma nova variante de preço.
+==================================================================== -->
+
+<!-- Meta Pixel Code — CONFIRMAR/TROCAR o ID para a campanha do Começo do Zero -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '297518201669282');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=297518201669282&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15233d;        /* navy — texto principal / mastheads escuros */
+  --slate:#1c2f4f;      /* navy2 — fundo escuro / faixas */
+  --slate-2:#16273f;
+  --road:#e0a82e;       /* âmbar — acento da casa */
+  --road-deep:#c8901a;  /* âmbar escuro */
+  --alto:#b5341f;       /* brick / terracota — calor, alertas, números */
+  --alto-deep:#8f2817;  /* brick escuro — bloco-ponte */
+  --baixo:#5e7c8e;      /* frio */
+  --ok:#3f7d52;         /* classificatório / positivo */
+  --bg:#fbf8f2;         /* papel */
+  --surface:#FFFFFF;
+  --line:#e7e0d2;
+  --line-strong:rgba(21,35,61,.2);
+  --muted:#3f5170;      /* slate */
+  --muted-2:#7d8ba0;
+  --max:1180px;
+  --r:14px;
+  --r-lg:22px;
+  --shadow:0 24px 60px -28px rgba(21,35,61,.45);
+  --shadow-soft:0 14px 36px -22px rgba(21,35,61,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Barlow',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;line-height:1.12;letter-spacing:.005em;font-weight:700;color:var(--ink);text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;justify-content:center;
+  font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:1.06rem;
+  text-transform:uppercase;letter-spacing:.03em;
+  padding:1.05em 1.8em;border-radius:11px;cursor:pointer;border:none;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s;
+  text-align:center;line-height:1.1;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--road) 0%,var(--road-deep) 100%);
+  color:#3a2a00;box-shadow:0 16px 34px -14px rgba(224,168,46,.75);
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.012);filter:brightness(1.05);box-shadow:0 24px 48px -16px rgba(224,168,46,.9)}
+.btn-slate{background:var(--slate);color:#fff;box-shadow:var(--shadow-soft)}
+.btn-slate:hover{transform:translateY(-3px) scale(1.012);background:#243d63}
+.btn-brick{background:linear-gradient(135deg,var(--alto),var(--alto-deep));color:#fff;box-shadow:0 16px 34px -16px rgba(181,52,31,.7)}
+.btn-brick:hover{transform:translateY(-3px) scale(1.012);filter:brightness(1.05)}
+.btn-lg{font-size:1.16rem;padding:1.18em 2.1em}
+
+/* ---------- eyebrow ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55em;
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--alto);
+  padding:.5em .9em;border:1px solid rgba(181,52,31,.28);border-radius:999px;
+  background:rgba(181,52,31,.06);
+}
+.eyebrow.road{color:var(--road-deep);border-color:rgba(224,168,46,.42);background:rgba(224,168,46,.12)}
+.eyebrow.on-dark{color:var(--road);border-color:rgba(224,168,46,.4);background:rgba(224,168,46,.1)}
+.eyebrow.ok{color:var(--ok);border-color:rgba(63,125,82,.3);background:rgba(63,125,82,.07)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ---------- ticks divider (assinatura da casa) ---------- */
+.road-rule{position:relative;height:16px;background:var(--ink);overflow:hidden}
+.road-rule::after{content:"";position:absolute;top:50%;left:0;right:0;height:5px;transform:translateY(-50%);
+  background:repeating-linear-gradient(90deg,var(--road) 0 26px,rgba(224,168,46,.28) 26px 52px)}
+
+/* ---------- selo PRF (tipográfico, sem brasão) ---------- */
+.selo-prf{display:inline-grid;place-items:center;background:var(--ink);color:#fff;border-radius:9px;
+  font-family:'Oswald';font-weight:700;letter-spacing:.04em;line-height:1;position:relative;
+  padding:.42em .5em .5em;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.selo-prf::after{content:"";position:absolute;left:18%;right:18%;bottom:.28em;height:3px;background:var(--road);border-radius:2px}
+
+/* ---------- nav ---------- */
+header.nav{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s;background:transparent}
+header.nav.scrolled{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(21,35,61,.5)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:.7em;font-family:'Oswald';font-weight:700;font-size:1.04rem;letter-spacing:.01em;color:#fff;text-transform:uppercase}
+header.nav.scrolled .brand{color:var(--ink)}
+.brand .mark{font-size:.92rem;width:42px;height:34px;flex:0 0 auto}
+.brand small{display:block;font-family:'JetBrains Mono';font-size:.56rem;letter-spacing:.16em;color:rgba(255,255,255,.62);font-weight:500;text-transform:uppercase;margin-top:1px}
+header.nav.scrolled .brand small{color:var(--muted)}
+.brand .bt{line-height:1.05}
+.nav-links{display:flex;gap:1.5rem;font-size:.92rem;color:rgba(255,255,255,.8);font-weight:600}
+header.nav.scrolled .nav-links{color:var(--muted)}
+.nav-links a:hover{color:#fff}
+header.nav.scrolled .nav-links a:hover{color:var(--ink)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ---------- announce ---------- */
+.announce{background:var(--ink);text-align:center;font-size:.84rem;font-weight:500;padding:.6em 1em;color:#dfe6f0;letter-spacing:.01em}
+.announce b{color:var(--road)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:
+  radial-gradient(1000px 600px at 82% -10%,rgba(224,168,46,.16),transparent 60%),
+  linear-gradient(180deg,var(--ink),var(--slate));
+  color:#eaf1f6;padding:54px 0 80px;overflow:hidden;margin-top:-70px;padding-top:120px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:38px}}
+.hero h1{font-size:clamp(2.2rem,5.3vw,3.7rem);font-weight:700;margin:.45em 0 .42em;color:#fff;line-height:1.08}
+.hero h1 .hl{color:var(--road)}
+.hero p.lead{font-size:clamp(1.04rem,2vw,1.24rem);color:#c3d0de;max-width:560px;margin-bottom:1.5em;font-weight:400}
+.hero .eyebrow{color:var(--road);border-color:rgba(224,168,46,.4);background:rgba(224,168,46,.1)}
+.hero-bul{list-style:none;margin:0 0 1.8em;display:flex;flex-direction:column;gap:.7em}
+.hero-bul li{display:flex;gap:.65em;align-items:flex-start;font-size:1.02rem;color:#d4dde8}
+.hero-bul li b{color:#fff}
+.hero-bul .bi{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(224,168,46,.16);color:var(--road);font-size:.9rem;margin-top:1px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.hero-note{font-size:.9rem;color:#a9b8c8;display:flex;align-items:center;gap:.5em;margin-top:1em}
+.hero-note b{color:var(--road);font-family:'JetBrains Mono';font-weight:600}
+.hero-trust{display:flex;flex-wrap:wrap;gap:1rem 1.8rem;margin-top:2em;padding-top:1.5em;border-top:1px solid rgba(255,255,255,.12)}
+.hero-trust .ti{display:flex;align-items:center;gap:.5em;font-size:.88rem;color:#aebfcb;font-weight:500}
+.hero-trust .ti b{color:#fff;font-family:'Oswald';font-weight:600;letter-spacing:.01em}
+
+/* poster frame (hero) */
+.poster-stage{position:relative;display:flex;justify-content:center}
+.poster-frame{position:relative;width:min(400px,88%);border-radius:8px;overflow:hidden;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 10px #fff,0 0 0 11px rgba(0,0,0,.15);
+  transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.poster-frame:hover{transform:rotate(0deg) scale(1.02)}
+.poster-frame img{width:100%;display:block}
+.poster-selo{position:absolute;z-index:3;bottom:7%;right:-6%;background:var(--alto);color:#fff;
+  border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px -14px rgba(181,52,31,.7);text-align:center;transform:rotate(3deg)}
+.poster-selo .big{font-family:'Oswald';font-weight:700;font-size:1.8rem;line-height:1}
+.poster-selo small{display:block;font-size:.64rem;letter-spacing:.04em;margin-top:.25em;color:#ffd9cc;max-width:118px;text-transform:uppercase}
+@media(max-width:520px){.poster-selo{right:0;bottom:-3%}}
+
+/* ---------- section base ---------- */
+section{position:relative}
+.sec{padding:82px 0}
+.sec-head{max-width:740px;margin-bottom:46px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.85rem,4.3vw,2.9rem);font-weight:700;margin:.4em 0 .35em;line-height:1.12}
+.sec-head p{font-size:1.1rem;color:var(--muted);font-weight:400}
+.kicker-alto{color:var(--alto)}
+.kicker-road{color:var(--road-deep)}
+
+/* ---------- opportunity band ---------- */
+.opp{position:relative;background:var(--slate);color:#fff;overflow:hidden}
+.opp::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background:radial-gradient(700px 300px at 15% 0%,rgba(224,168,46,.16),transparent 60%),
+            radial-gradient(700px 360px at 100% 100%,rgba(181,52,31,.2),transparent 60%)}
+.opp-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:46px 0;text-align:center}
+@media(max-width:760px){.opp-grid{grid-template-columns:repeat(2,1fr);gap:30px 12px}}
+.opp-item .n{font-family:'Oswald';font-weight:700;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1;color:var(--road)}
+.opp-item .n.light{color:#fff}
+.opp-item small{display:block;margin-top:.5em;color:#c1cfdb;font-size:.84rem;font-weight:500;line-height:1.4}
+.opp-item small b{color:var(--road)}
+
+/* ---------- pain ---------- */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pain:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft)}
+.pain .quote{font-size:1.04rem;color:var(--ink);font-weight:500;font-style:italic;line-height:1.45;position:relative;z-index:1}
+.pain .x{position:absolute;right:16px;top:14px;width:24px;height:24px;border-radius:50%;background:rgba(181,52,31,.1);display:grid;place-items:center}
+.pain::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--alto)}
+.pain-note{margin-top:26px;text-align:center;font-family:'JetBrains Mono';font-size:.8rem;color:var(--muted);letter-spacing:.02em;line-height:1.6}
+.pain-note b{color:var(--alto)}
+.turn-quote{margin-top:30px;background:var(--ink);color:#eef3f8;border-radius:var(--r-lg);padding:clamp(26px,4vw,40px);text-align:center;position:relative;overflow:hidden}
+.turn-quote::after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--road) 0 24px,transparent 24px 48px);opacity:.6}
+.turn-quote p{font-family:'Oswald';font-weight:500;font-size:clamp(1.3rem,2.8vw,1.75rem);line-height:1.32;text-transform:none;letter-spacing:.005em;max-width:760px;margin:0 auto;color:#fff}
+.turn-quote p .hl{color:var(--road)}
+
+/* ---------- virada ---------- */
+.virada{background:linear-gradient(180deg,var(--bg),#fff)}
+.tool-line{margin-top:30px;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,rgba(224,168,46,.12),rgba(255,255,255,0));border:1px solid rgba(224,168,46,.34);border-left:5px solid var(--road);border-radius:var(--r);padding:24px 26px}
+.tool-line .ti{flex:0 0 auto;font-size:1.8rem}
+.tool-line p{font-family:'Oswald';font-weight:500;font-size:clamp(1.1rem,2.3vw,1.4rem);text-transform:none;letter-spacing:.005em;line-height:1.3;color:var(--ink)}
+
+/* ---------- features / entregáveis ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .3s,box-shadow .3s;position:relative;display:flex;gap:1.1em;align-items:flex-start}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft)}
+.feat .num{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:'Oswald';font-weight:700;font-size:1.3rem}
+.feat.hot .num{background:var(--alto)}
+.feat.road .num{background:var(--road);color:var(--ink)}
+.feat h3{font-size:1.18rem;margin-bottom:.3em;line-height:1.18}
+.feat p{font-size:.96rem;color:var(--muted)}
+.feat .pill{display:inline-block;margin-top:.7em;font-family:'JetBrains Mono';font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35em .7em;border-radius:999px;background:rgba(63,125,82,.1);color:var(--ok)}
+.feat .pill.road{background:rgba(224,168,46,.18);color:var(--road-deep)}
+.feat .pill.brick{background:rgba(181,52,31,.1);color:var(--alto)}
+
+/* ---------- showcase rows ---------- */
+.show{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center;padding:18px 0}
+.show.rev{grid-template-columns:1.05fr 1fr}
+.show.rev .show-txt{order:2}
+@media(max-width:900px){.show,.show.rev{grid-template-columns:1fr;gap:30px}.show.rev .show-txt{order:0}}
+.show-txt .stepn{font-family:'JetBrains Mono';font-size:.72rem;font-weight:600;letter-spacing:.16em;color:var(--alto);text-transform:uppercase}
+.show-txt h3{font-size:clamp(1.45rem,3.1vw,2rem);font-weight:700;margin:.35em 0 .5em;line-height:1.15}
+.show-txt p{color:var(--muted);font-size:1.02rem;margin-bottom:1em}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1em}
+.tag{font-size:.82rem;font-weight:600;padding:.42em .85em;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);display:inline-flex;gap:.4em;align-items:center}
+.tag.ok{color:var(--ok);border-color:rgba(63,125,82,.28);background:rgba(63,125,82,.06)}
+.tag.road{color:var(--road-deep);border-color:rgba(224,168,46,.4);background:rgba(224,168,46,.08)}
+
+/* product framed image (mockup do PDF) */
+.prod-frame{position:relative;border-radius:8px;overflow:hidden;box-shadow:var(--shadow),0 0 0 8px #fff,0 0 0 9px var(--line);background:#fff}
+.prod-frame img{width:100%;display:block}
+.prod-tag{position:absolute;z-index:3;left:0;bottom:0;background:var(--ink);color:#fff;border-radius:12px;padding:11px 15px;box-shadow:var(--shadow-soft);transform:translate(-8px,8px)}
+.prod-tag b{font-family:'Oswald';font-size:1.3rem;display:block;line-height:1;color:var(--road)}
+.prod-tag small{font-size:.7rem;color:#b9c8d3;text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- before / after ---------- */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.ba-grid{grid-template-columns:1fr}}
+.ba{border-radius:var(--r-lg);padding:30px;border:1px solid var(--line)}
+.ba.before{background:#fff}
+.ba.after{background:linear-gradient(180deg,rgba(63,125,82,.07),#fff);border-color:rgba(63,125,82,.28)}
+.ba h3{font-size:1.2rem;margin-bottom:.9em;display:flex;align-items:center;gap:.5em;text-transform:none;font-family:'Barlow Semi Condensed';font-weight:700}
+.ba li{list-style:none;display:flex;gap:.7em;align-items:flex-start;padding:.5em 0;font-size:.98rem;color:#3c4d5d;border-top:1px dashed var(--line)}
+.ba li:first-of-type{border-top:none}
+.ba li svg{flex:0 0 auto;margin-top:3px}
+
+/* ---------- for who ---------- */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.who-grid{grid-template-columns:1fr}}
+.who{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--surface)}
+.who.yes{border-color:rgba(63,125,82,.3);background:linear-gradient(180deg,rgba(63,125,82,.06),#fff)}
+.who.no{border-color:rgba(181,52,31,.22)}
+.who h3{font-size:1.22rem;margin-bottom:.8em;display:flex;align-items:center;gap:.5em;text-transform:none;font-family:'Barlow Semi Condensed';font-weight:700}
+.who li{list-style:none;display:flex;gap:.7em;align-items:flex-start;padding:.55em 0;font-size:.98rem;color:#3c4d5d}
+.who li svg{flex:0 0 auto;margin-top:3px}
+.who li i{font-style:normal;color:var(--muted);font-size:.9rem}
+
+/* ---------- proof / testimonials ---------- */
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.proof-grid{grid-template-columns:1fr}}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative}
+.tcard .stars{color:var(--road);font-size:.95rem;letter-spacing:.12em;margin-bottom:.6em}
+.tcard p{font-size:.99rem;color:#3c4d5d;font-style:italic;line-height:1.5}
+.tcard .who-row{display:flex;align-items:center;gap:.7em;margin-top:1.1em;padding-top:1em;border-top:1px solid var(--line)}
+.tcard .av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:'Oswald';font-weight:600;font-size:1rem}
+.tcard .who-row b{display:block;font-family:'Barlow Semi Condensed';font-weight:700;font-size:.96rem}
+.tcard .who-row small{color:var(--muted);font-size:.82rem}
+
+/* ---------- includes summary ---------- */
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.incl{grid-template-columns:1fr}}
+.incl-item{display:flex;gap:.9em;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.incl-item .ck{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(63,125,82,.12);color:var(--ok)}
+.incl-item.star .ck{background:rgba(224,168,46,.2);color:var(--road-deep)}
+.incl-item b{display:block;margin-bottom:.1em;font-family:'Barlow Semi Condensed';font-weight:700;font-size:1.02rem}
+.incl-item span{font-size:.92rem;color:var(--muted)}
+
+/* ---------- bonus / authority ---------- */
+.bonus{background:var(--ink);color:#eaf1f6;position:relative;overflow:hidden}
+.bonus::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(800px 400px at 90% -5%,rgba(224,168,46,.14),transparent 60%)}
+.bonus .wrap{position:relative;z-index:2}
+.bonus .eyebrow{color:var(--road);border-color:rgba(224,168,46,.4);background:rgba(224,168,46,.1)}
+.auth-banner{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);margin-bottom:40px}
+.auth-banner img{width:100%;display:block;aspect-ratio:16/7;object-fit:cover;object-position:center 30%}
+@media(max-width:680px){.auth-banner img{aspect-ratio:4/3}}
+.auth-banner .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,4vw,36px);
+  background:linear-gradient(90deg,rgba(21,35,61,.92) 0%,rgba(21,35,61,.35) 60%,rgba(21,35,61,.55) 100%)}
+.auth-banner .ov .eyebrow{align-self:flex-start;margin-bottom:1em}
+.auth-banner .ov b{font-family:'Oswald';font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700;line-height:1.06;color:#fff;text-transform:uppercase}
+.auth-banner .ov small{display:block;color:var(--road);font-family:'JetBrains Mono';font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.5em}
+.auth-quote{font-family:'Oswald';font-weight:500;font-size:clamp(1.25rem,2.5vw,1.7rem);line-height:1.32;margin:0 0 .7em;color:#fff;text-transform:none;letter-spacing:.005em}
+.auth-quote .hl{color:var(--road)}
+.auth-body{max-width:900px}
+.auth-body p{color:#aebfcd}
+.auth-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:1.4em;padding-top:1.4em;border-top:1px solid rgba(255,255,255,.12)}
+.auth-stats .n{font-family:'Oswald';font-weight:700;font-size:1.9rem;color:var(--road);line-height:1}
+.auth-stats small{color:#aebfcd;font-size:.82rem;font-weight:500;display:block;margin-top:.2em}
+
+.bonus-card{margin-top:46px;background:linear-gradient(135deg,rgba(224,168,46,.16),rgba(28,47,79,.55));border:1px solid rgba(224,168,46,.34);border-radius:var(--r-lg);padding:clamp(24px,4vw,40px);position:relative;overflow:hidden}
+.ribbon{display:inline-flex;align-items:center;gap:.5em;font-family:'JetBrains Mono';font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3a2a00;background:linear-gradient(135deg,var(--road),var(--road-deep));padding:.55em 1.1em;border-radius:999px;margin-bottom:1.1em;box-shadow:0 10px 26px -10px rgba(224,168,46,.6)}
+.bonus-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:center;position:relative;z-index:2}
+@media(max-width:820px){.bonus-grid{grid-template-columns:1fr;gap:26px}}
+.bonus-grid h3{font-size:clamp(1.4rem,3vw,1.95rem);font-weight:700;margin-bottom:.4em;color:#fff;line-height:1.16}
+.bonus-grid>div>p{color:#c8d4de}
+.bonus-list{margin-top:1.1em;display:flex;flex-direction:column;gap:.7em}
+.bonus-list div{display:flex;gap:.65em;align-items:flex-start;font-size:1rem;color:#e7eef3}
+.bonus-list svg{flex:0 0 auto;margin-top:4px;color:var(--road)}
+.bonus-aside{background:rgba(15,23,30,.5);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 22px;text-align:center}
+.live{display:inline-flex;align-items:center;gap:.5em;color:#ff8a73;font-weight:700;font-size:.7rem;font-family:'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8em}
+.live .pulse{width:9px;height:9px;border-radius:50%;background:#ff5f57;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,95,87,.6)}70%{box-shadow:0 0 0 11px rgba(255,95,87,0)}100%{box-shadow:0 0 0 0 rgba(255,95,87,0)}}
+.bonus-aside .ic-live{width:54px;height:54px;margin:0 auto 14px;border-radius:15px;display:grid;place-items:center;background:rgba(224,168,46,.16);border:1px solid rgba(224,168,46,.34);color:var(--road)}
+.bonus-aside b{font-family:'Oswald';font-size:1.16rem;display:block;margin-bottom:.3em;color:#fff}
+.bonus-aside p{font-size:.86rem;color:#aebfcd}
+.bonus-aside .val{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem;color:#aebfcd}
+.bonus-aside .val b{color:var(--road);font-size:1.05rem;display:inline;font-family:'JetBrains Mono'}
+
+/* proof gallery */
+.gallery{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-top:46px}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery .g-main{grid-column:1/-1}}
+.gphoto{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:var(--slate-2)}
+.gphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.gphoto .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 14px 12px;background:linear-gradient(transparent,rgba(21,35,61,.94));font-size:.82rem;font-weight:600;color:#fff}
+.g-main img{aspect-ratio:16/12}
+.gphoto.g-sm img{aspect-ratio:3/4}
+
+/* ---------- offer ---------- */
+.offer{background:linear-gradient(180deg,#fff,var(--bg))}
+.offer-card{max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:26px;padding:40px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.offer-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--road),var(--road-deep))}
+.offer-badge{display:inline-block;font-family:'JetBrains Mono';font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--road-deep);border:1px solid rgba(224,168,46,.42);border-radius:999px;padding:.5em 1em;margin-bottom:1.2em}
+.stack{text-align:left;max-width:420px;margin:0 auto 18px;display:flex;flex-direction:column;gap:.4em}
+.stack .si{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;font-size:.96rem;color:#3c4d5d;padding:.35em 0;border-bottom:1px dashed var(--line)}
+.stack .si.star{color:var(--ink);font-weight:600}
+.stack .si .v{font-family:'JetBrains Mono';font-size:.84rem;color:var(--muted-2)}
+.stack .si .v s{color:var(--muted-2)}
+.stack .si.star .v{color:var(--road-deep)}
+.stack-total{display:flex;justify-content:space-between;align-items:baseline;max-width:420px;margin:0 auto 6px;font-size:.96rem;color:var(--muted)}
+.stack-total b{font-family:'Oswald';color:var(--ink)}
+.price-old{color:var(--muted);font-size:1.02rem;margin:.5em 0 .1em}
+.price-old s{color:var(--muted-2)}
+.price{font-family:'Oswald';font-weight:700;font-size:clamp(3rem,9vw,4.4rem);line-height:1;margin:.05em 0;color:var(--ink)}
+.price .cur{font-size:.36em;vertical-align:super;color:var(--muted);margin-right:.12em}
+.price .cents{font-size:.36em;vertical-align:super;color:var(--muted)}
+.price-sub{color:var(--muted);font-size:.96rem;margin-bottom:1.2em}
+.offer-card .btn{width:100%;margin-top:.2em}
+.pay-note{font-size:.8rem;color:var(--muted-2);margin-top:1em}
+.guarantee{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;color:var(--muted);font-size:.92rem;max-width:560px;text-align:left}
+.guarantee .seal{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(63,125,82,.4);color:var(--ok)}
+.guarantee b{color:var(--ink);font-family:'Barlow Semi Condensed';font-weight:700}
+
+/* ---------- bridge (Elite seeding) ---------- */
+.bridge{background:linear-gradient(135deg,var(--alto),var(--alto-deep));color:#fff;border-radius:var(--r-lg);padding:clamp(28px,4vw,46px);position:relative;overflow:hidden}
+.bridge::after{content:"";position:absolute;bottom:0;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,var(--road) 0 24px,transparent 24px 48px);opacity:.65}
+.bridge .eyebrow{color:#ffd9cc;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.bridge h3{color:#fff;font-size:clamp(1.5rem,3.2vw,2.1rem);margin:.6em 0 .4em;line-height:1.14}
+.bridge p{color:#ffe2da;font-size:1.06rem;max-width:620px;margin-bottom:1.5em}
+.bridge p b{color:#fff}
+.bridge .btn-bridge{background:#fff;color:var(--alto);font-weight:700;box-shadow:0 16px 34px -16px rgba(0,0,0,.5)}
+.bridge .btn-bridge:hover{transform:translateY(-3px) scale(1.012)}
+
+/* ---------- faq ---------- */
+.faq{max-width:780px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:13px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+.faq details[open]{border-color:var(--line-strong);box-shadow:var(--shadow-soft)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:700;font-family:'Barlow Semi Condensed';font-size:1.08rem;display:flex;justify-content:space-between;align-items:center;gap:1em;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;transition:transform .3s;color:var(--alto);font-family:'Barlow';font-weight:700}
+.faq details[open] summary .pl{transform:rotate(45deg)}
+.faq .ans{padding:0 24px 22px;color:var(--muted);font-size:.99rem}
+.faq .ans b{color:var(--ink)}
+
+/* ---------- final cta ---------- */
+.final{position:relative;text-align:center;padding:100px 0;overflow:hidden;background:linear-gradient(180deg,var(--ink),var(--slate));color:#fff}
+.final::before{content:"";position:absolute;inset:0;opacity:.6;background:radial-gradient(700px 400px at 50% 0%,rgba(224,168,46,.16),transparent 60%)}
+.final-inner{position:relative;z-index:2;max-width:740px;margin:0 auto}
+.final h2{font-size:clamp(1.9rem,5.4vw,3.2rem);font-weight:700;margin-bottom:.4em;color:#fff;line-height:1.12}
+.final .eyebrow{color:var(--road);border-color:rgba(224,168,46,.4);background:rgba(224,168,46,.1)}
+.final p{color:#c3d0de;font-size:1.12rem;margin:1em auto 2em;max-width:600px}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.08);padding:42px 0 54px;color:#aebfcd}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot-top .brand{color:#fff}
+.foot-top .brand small{color:#8fa6b4}
+.foot-sig{font-family:'Oswald';font-weight:600;letter-spacing:.02em;color:#fff;text-transform:uppercase;font-size:.96rem}
+.foot-sig .amp{color:var(--alto)}
+.foot-legal{font-size:.8rem;color:#7d93a1;margin-top:22px;max-width:840px;line-height:1.65}
+
+/* ---------- sticky mobile cta ---------- */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(21,35,61,.97);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(224,168,46,.3);padding:.7em 16px;display:none;align-items:center;gap:12px;
+  box-shadow:0 -10px 30px -16px rgba(0,0,0,.6)}
+.sticky-cta .sp{flex:1;line-height:1.1}
+.sticky-cta .sp b{display:block;font-family:'Oswald';color:#fff;font-size:1.1rem}
+.sticky-cta .sp s{color:#9fb2c0;font-size:.78rem}
+.sticky-cta .sp span{color:var(--road);font-family:'JetBrains Mono';font-size:.78rem}
+.sticky-cta .btn{flex:0 0 auto;padding:.85em 1.3em;font-size:.98rem}
+@media(max-width:860px){.sticky-cta.on{display:flex}}
+@media(max-width:860px){body{padding-bottom:74px}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="announce">📍 Material para quem está começando <b>do zero</b> na PRF · acesso imediato</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <span class="selo-prf mark">PRF</span>
+      <div class="bt">Começo do Zero<small>Manual do concurseiro iniciante</small></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#dor">O espelho</a>
+      <a href="#entregaveis">O que você recebe</a>
+      <a href="#bonus" style="color:var(--road)">★ Aula ao vivo</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <span class="eyebrow reveal">Começo do Zero · Manual do concurseiro iniciante (PRF)</span>
+      <h1 class="reveal d1">Você não está sem capacidade. Você só <span class="hl">nunca viu o jogo inteiro.</span></h1>
+      <p class="lead reveal d2">Se a PRF parece um labirinto de edital gigante, siglas estranhas e etapas que você nem sabe quais são — o problema nunca foi você. Ninguém te mostrou as regras antes de mandar você jogar. <b style="color:#eaf1f6">Este manual mostra.</b></p>
+      <ul class="hero-bul reveal d3">
+        <li><span class="bi">⚡</span><div>Entenda as etapas, o edital e a carreira <b>sem precisar de base nenhuma</b></div></li>
+        <li><span class="bi">🎯</span><div>Feito para quem <b>nunca fez concurso</b> — começa exatamente onde você está</div></li>
+        <li><span class="bi">⏱️</span><div><b>Vitória rápida:</b> em uma tarde você para de se sentir perdido</div></li>
+      </ul>
+      <div class="hero-cta reveal d3">
+        <a href="#oferta" class="btn btn-primary btn-lg">Quero entender o jogo agora →</a>
+      </div>
+      <div class="hero-note reveal d3">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#e0a82e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Acesso imediato · de <s style="color:#7d8ba0">R$ 97</s> por <b>R$ 19</b>
+      </div>
+      <div class="hero-trust reveal d4">
+        <div class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2.5" stroke="#7F94A3" stroke-width="1.6"/><path d="M3 9h18M9 21V9" stroke="#7F94A3" stroke-width="1.6"/></svg> <span><b>4 ferramentas</b> visuais</span></div>
+        <div class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m10 8 6 4-6 4V8Z" fill="#7F94A3"/><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#7F94A3" stroke-width="1.6"/></svg> <span><b>Micro-aulas</b> do Delegado</span></div>
+        <div class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7F94A3" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="#7F94A3" stroke-width="1.6" stroke-linecap="round"/></svg> <span>Entendeu <b>em uma tarde</b></span></div>
+      </div>
+    </div>
+    <div class="poster-stage reveal d2">
+      <div class="poster-frame">
+        <img src="assets/mapa.jpg" alt="O Mapa do Jogo do Concurso PRF: todas as 8 etapas da inscrição à nomeação numa página, mostrando o que elimina e o que classifica">
+        <div class="poster-selo">
+          <div class="big">8</div>
+          <small>etapas da inscrição à farda</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="road-rule"></div>
+
+<!-- OPPORTUNITY -->
+<section class="opp">
+  <div class="wrap">
+    <div class="opp-grid">
+      <div class="opp-item reveal"><div class="n">1.500</div><small>vagas no último<br>edital da PRF (2021)</small></div>
+      <div class="opp-item reveal d1"><div class="n light">R$ 9.899</div><small>subsídio inicial<br>da carreira</small></div>
+      <div class="opp-item reveal d2"><div class="n light">Superior</div><small>em <b>qualquer área</b><br>— não precisa ser Direito</small></div>
+      <div class="opp-item reveal d3"><div class="n">100%</div><small>estabilidade de<br>servidor federal</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="sec" id="dor">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Se você se reconhece aqui, isto é pra você</span>
+      <h2>Começar do zero <span class="kicker-alto">trava todo mundo</span> no mesmo ponto</h2>
+      <p>Não é falta de vontade. É que ninguém nunca te explicou como esse jogo funciona. E aí acontece isso:</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal d1"><span class="x"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.6" stroke-linecap="round"/></svg></span><p class="quote">"Abri o edital uma vez, vi 14 matérias e fechei. Nem sei por onde pegar."</p></div>
+      <div class="pain reveal d2"><span class="x"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.6" stroke-linecap="round"/></svg></span><p class="quote">"Fico perdido com os termos — banca, ponto de corte, cadastro de reserva… parece outra língua."</p></div>
+      <div class="pain reveal d3"><span class="x"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.6" stroke-linecap="round"/></svg></span><p class="quote">"Será que dá tempo? Será que <b>na minha idade</b> ainda vale a pena começar?"</p></div>
+      <div class="pain reveal d4"><span class="x"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.6" stroke-linecap="round"/></svg></span><p class="quote">"Tenho medo de estudar meses a esmo e descobrir que estudei a coisa errada."</p></div>
+    </div>
+    <div class="turn-quote reveal">
+      <p>O iniciante não precisa de mais conteúdo. Precisa de um mapa. Quando você enxerga o jogo inteiro de uma vez, <span class="hl">o medo vira plano.</span></p>
+    </div>
+    <p class="pain-note reveal">Numa pesquisa com 2.646 concurseiros PRF, <b>58,5% nunca tinham feito um concurso na vida.</b><br>Você é a regra, não a exceção.</p>
+  </div>
+</section>
+
+<!-- VIRADA -->
+<section class="sec virada" id="como">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow road">A ferramenta</span>
+      <h2>O Começo do Zero é o <span class="kicker-alto">mapa que ninguém te deu</span></h2>
+      <p>Não é mais um curso para você "assistir quando tiver tempo". É um manual de bolso, direto e visual, que coloca o concurso inteiro na palma da sua mão. Você abre, entende o jogo, e sai sabendo exatamente onde está e qual é o próximo passo. Pensado do início ao fim para quem está começando do absoluto zero — sem assumir que você já sabe nada.</p>
+    </div>
+    <div class="tool-line reveal d1">
+      <span class="ti">🧭</span>
+      <p>Você não vai "fazer um curso". Você vai receber um <b>kit de ferramentas prontas</b> para parar de se sentir perdido hoje.</p>
+    </div>
+  </div>
+</section>
+
+<div class="road-rule"></div>
+
+<!-- ENTREGÁVEIS -->
+<section class="sec" id="entregaveis">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">O que vem dentro</span>
+      <h2>4 ferramentas que transformam o <span class="kicker-road">caos em clareza</span></h2>
+      <p>Ferramentas visuais, prontas para usar hoje. Não é "aula que você assiste" — é material que cabe na palma da mão e faz a ficha cair.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat hot reveal d1">
+        <div class="num">01</div>
+        <div><h3>O Mapa do Jogo do Concurso PRF</h3><p>Todas as etapas da PRF numa linha do tempo só sua — da inscrição à nomeação. Você vê de relance o que elimina, o que só pontua, e onde o concurso realmente corta. É o pôster que faz a ficha cair.</p><span class="pill road">peça-herói</span></div>
+      </div>
+      <div class="feat reveal d2">
+        <div class="num">02</div>
+        <div><h3>O Edital Anotado</h3><p>Pegamos um trecho real do edital da PRF e grifamos o que importa — requisitos, vagas, salário, etapas — com notas explicando cada ponto. O documento mais intimidante do concurso vira o seu guia.</p><span class="pill">trecho real grifado</span></div>
+      </div>
+      <div class="feat reveal d3">
+        <div class="num">03</div>
+        <div><h3>O Glossário que Destrava</h3><p>Banca, gabarito, ponto de corte, cadastro de reserva, TAF, CFP, verticalização… os 12 termos que mais assustam o iniciante, explicados em linguagem de gente. Leia uma vez e pare de travar na própria conversa do concurso.</p><span class="pill">12 termos</span></div>
+      </div>
+      <div class="feat reveal d4">
+        <div class="num">04</div>
+        <div><h3>Seus Próximos 7 Dias</h3><p>Um checklist de uma ação por dia para sair de "não sei por onde começar" para "já estou em movimento" — sem depender de comprar mais nada. É a sua vitória rápida, garantida na primeira semana.</p><span class="pill">1 ação por dia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 1: MAPA -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="show">
+      <div class="show-txt reveal">
+        <span class="stepn">Ferramenta 01 · O Mapa do Jogo</span>
+        <h3>Bate o olho e entende o concurso inteiro — da inscrição à farda</h3>
+        <p>As 8 etapas da PRF numa página só: o que é porta de entrada, o que elimina, o que só classifica e onde o concurso realmente corta. É aquele "ah, <i>é assim</i> que funciona" que tira você do lugar.</p>
+        <div class="tag-row">
+          <span class="tag ok">✓ As 8 etapas em uma página</span>
+          <span class="tag ok">✓ O que elimina × o que classifica</span>
+          <span class="tag road">★ Pronto para imprimir</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="prod-frame" style="transform:rotate(1deg)">
+          <img src="assets/mapa.jpg" alt="Pôster O Mapa do Jogo do Concurso PRF mostrando as 8 etapas, da inscrição à nomeação, com selos de eliminatória e classificatória">
+          <div class="prod-tag"><b>8 etapas</b><small>da inscrição à posse</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 2: EDITAL ANOTADO -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="show rev">
+      <div class="reveal d2">
+        <div class="prod-frame" style="transform:rotate(-1deg)">
+          <img src="assets/edital.jpg" alt="O Edital Anotado: trecho real do edital da PRF 2021 grifado, com notas explicativas ao lado de cada ponto importante">
+          <div class="prod-tag"><b>5 alertas</b><small>que reprovam na posse</small></div>
+        </div>
+      </div>
+      <div class="show-txt reveal">
+        <span class="stepn">Ferramenta 02 · O Edital Anotado</span>
+        <h3>O documento mais intimidante do concurso vira o seu guia</h3>
+        <p>Um trecho real do edital da PRF com o que importa grifado — requisitos, subsídio, vagas, etapas — e, ao lado, uma nota explicando cada marcação. Você aprende a ler qualquer edital e nunca mais abre um sem saber o que procurar.</p>
+        <div class="tag-row">
+          <span class="tag">Requisitos</span>
+          <span class="tag">Vagas e cotas</span>
+          <span class="tag">Subsídio</span>
+          <span class="tag ok">✓ Notas explicativas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 3: GLOSSÁRIO -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="show">
+      <div class="show-txt reveal">
+        <span class="stepn">Ferramenta 03 · O Glossário que Destrava</span>
+        <h3>Pare de travar na própria conversa do concurso</h3>
+        <p>Banca, ponto de corte, cadastro de reserva, TAF, CFP, verticalização… os 12 termos que mais assustam quem chega agora, explicados em linguagem de gente. Leia uma vez e converse de igual para igual com quem estuda há anos.</p>
+        <div class="tag-row">
+          <span class="tag ok">✓ 12 termos essenciais</span>
+          <span class="tag ok">✓ Linguagem de gente</span>
+          <span class="tag">Em cards visuais</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="prod-frame" style="transform:rotate(1deg)">
+          <img src="assets/glossario.jpg" alt="O Glossário que Destrava: 12 termos do concurso da PRF explicados em cards, como banca, ponto de corte, cadastro de reserva, TAF e CFP">
+          <div class="prod-tag"><b>12 termos</b><small>do concurseiro iniciante</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 4: 7 DIAS -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="show rev">
+      <div class="reveal d2">
+        <div class="prod-frame" style="transform:rotate(-1deg)">
+          <img src="assets/sete-dias.jpg" alt="Seus Próximos 7 Dias: checklist com uma ação por dia para o concurseiro iniciante da PRF sair do lugar na primeira semana">
+          <div class="prod-tag"><b>7 dias</b><small>uma ação por dia</small></div>
+        </div>
+      </div>
+      <div class="show-txt reveal">
+        <span class="stepn">Ferramenta 04 · Seus Próximos 7 Dias</span>
+        <h3>Da paralisia para "já estou em movimento" — em uma semana</h3>
+        <p>Um checklist com uma única ação por dia. Sem depender de comprar mais nada, você sai de "não sei por onde começar" para já ter lido um edital, entendido a carreira e tomado as primeiras decisões — algo que a maioria leva meses para fazer.</p>
+        <div class="tag-row">
+          <span class="tag">Dia 1 a 7</span>
+          <span class="tag ok">✓ Marcável, simples</span>
+          <span class="tag road">★ Vitória rápida garantida</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="road-rule"></div>
+
+<!-- BEFORE / AFTER -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow road">O que muda ainda hoje</span>
+      <h2>Em uma tarde, você sai de <span class="kicker-alto">"perdido"</span> para <span class="kicker-road">"no jogo"</span></h2>
+    </div>
+    <div class="ba-grid">
+      <div class="ba before reveal d1">
+        <h3>😤 Antes do Começo do Zero</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> "Não sei nem por onde pegar."</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> O edital te dá medo.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> Os termos confundem.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> "Será que na minha idade dá?"</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> Paralisado, adiando o começo.</li>
+        </ul>
+      </div>
+      <div class="ba after reveal d2">
+        <h3>🎯 Depois do Começo do Zero</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Sabe as etapas da PRF de cabeça.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Lê um edital e sabe o que procurar.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Fala a língua do concurso.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Entende o caminho e sabe que dá.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Com as 7 primeiras ações em movimento.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Isto é para você?</span>
+      <h2>Para quem é o Começo do Zero — <span class="kicker-road">e para quem não é</span></h2>
+    </div>
+    <div class="who-grid">
+      <div class="who yes reveal d1">
+        <h3>✅ É para você se…</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Você nunca fez concurso e quer entender como tudo funciona antes de gastar meses estudando.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Você olha o edital da PRF e se sente perdido.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Você tem 35, 40, 50 anos e se pergunta se ainda dá tempo (dá — e a gente te mostra por quê).</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="#3f7d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Você quer começar com o pé direito, sem repetir os erros de quem se enrola no começo.</li>
+        </ul>
+      </div>
+      <div class="who no reveal d2">
+        <h3>🚫 Não é para você se…</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> Você já estuda para a PRF há tempos e domina edital, etapas e banca.</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b5341f" stroke-width="2.2" stroke-linecap="round"/></svg> Você procura um plano de estudos pronto com cronograma de matérias. <i>(Isso é o próximo passo — e a gente te mostra onde encontrar.)</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF / TESTIMONIALS -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Quem já começou do zero</span>
+      <h2>Não estava perdido por falta de capacidade. <span class="kicker-road">Só faltava o mapa.</span></h2>
+    </div>
+    <div class="proof-grid">
+      <div class="tcard reveal d1">
+        <div class="stars">★★★★★</div>
+        <p>"Eu tinha 42 anos e achava que concurso era coisa pra quem começou novo. Em uma tarde com esse material eu entendi tudo que ninguém tinha me explicado. Pela primeira vez não me senti burra por não saber."</p>
+        <div class="who-row"><span class="av">M</span><div><b>[Nome], 42 anos</b><small>[Cidade] · concurseira iniciante</small></div></div>
+      </div>
+      <div class="tcard reveal d2">
+        <div class="stars">★★★★★</div>
+        <p>"O edital me dava pânico. Depois do Edital Anotado eu abri o documento e fui direto no que importava. Parece bobo, mas foi o que me fez começar de verdade."</p>
+        <div class="who-row"><span class="av">J</span><div><b>[Nome], 37 anos</b><small>[Cidade] · começando agora</small></div></div>
+      </div>
+      <div class="tcard reveal d3">
+        <div class="stars">★★★★★</div>
+        <p>"Eu vivia perdido nos grupos sem entender metade das siglas. O glossário sozinho já valeu. Hoje converso de igual pra igual com quem estuda há anos."</p>
+        <div class="who-row"><span class="av">R</span><div><b>[Nome], 45 anos</b><small>[Cidade] · futuro PRF</small></div></div>
+      </div>
+    </div>
+    <p class="pain-note reveal" style="margin-top:20px">↑ Depoimentos ilustrativos — substituir por depoimentos reais de alunos antes de publicar.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU GET (summary) -->
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Resumo</span>
+      <h2>Ao garantir hoje, você leva tudo isto</h2>
+    </div>
+    <div class="incl">
+      <div class="incl-item reveal d1"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>O Mapa do Jogo do Concurso PRF</b><span>As 8 etapas da inscrição à farda, em uma página.</span></div></div>
+      <div class="incl-item reveal d2"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>O Edital Anotado</b><span>Um trecho real do edital grifado, com notas explicativas.</span></div></div>
+      <div class="incl-item reveal d1"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>O Glossário que Destrava</b><span>Os 12 termos do concurso em linguagem de gente.</span></div></div>
+      <div class="incl-item reveal d2"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Seus Próximos 7 Dias</b><span>Um checklist de uma ação por dia para sair do lugar.</span></div></div>
+      <div class="incl-item reveal d1"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Micro-aulas do Delegado Fábio Silva</b><span>Vídeos curtos explicando cada ferramenta, como quem senta do seu lado.</span></div></div>
+      <div class="incl-item star reveal d2"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 6.6L21 9.3l-5 4.3 1.5 6.7L12 16.9 6.5 20.3 8 13.6l-5-4.3 6.4-.7L12 2Z" fill="currentColor"/></svg></span><div><b>★ BÔNUS: Aula Prática AO VIVO com o Delegado Fábio</b><span>Turma exclusiva — onde o mapa vira plano. Data por e-mail.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="road-rule"></div>
+
+<!-- BONUS / AUTHORITY -->
+<section class="sec bonus" id="bonus">
+  <div class="wrap">
+    <div class="auth-banner reveal">
+      <img src="assets/fabio-palco.jpg" alt="Delegado Fábio Silva palestrando ao vivo para um auditório lotado de concurseiros">
+      <div class="ov">
+        <span class="eyebrow">Quem vai te guiar</span>
+        <b>Delegado Fábio Silva</b>
+        <small>Delegado de Polícia · mentor de milhares de aprovados</small>
+      </div>
+    </div>
+    <div class="auth-body reveal d1">
+      <div class="auth-quote">"O manual te mostra o jogo. Na aula ao vivo, eu te mostro <span class="hl">como começar a jogar</span> — e onde o iniciante mais perde tempo antes mesmo de abrir a primeira matéria."</div>
+      <p style="font-size:1.04rem">Ter o Começo do Zero já te coloca na frente da maioria, que começa estudando às cegas. Ter ao seu lado quem já levou milhares de pessoas à aprovação é o que transforma "entendi o jogo" em "estou no caminho certo".</p>
+      <div class="auth-stats">
+        <div><div class="n">Milhares</div><small>de alunos<br>aprovados</small></div>
+        <div><div class="n">Do zero</div><small>método feito para<br>o iniciante absoluto</small></div>
+        <div><div class="n">PRF</div><small>foco total na sua<br>largada</small></div>
+      </div>
+    </div>
+
+    <!-- BONUS CARD -->
+    <div class="bonus-card reveal">
+      <div class="bonus-grid">
+        <div>
+          <span class="ribbon">🎁 Super bônus · o mais importante</span>
+          <h3>Aula Prática AO VIVO: como conquistar a aprovação na PRF começando do zero</h3>
+          <p style="font-size:1.04rem">Uma aula ao vivo, conduzida pessoalmente pelo <b style="color:#fff">Delegado Fábio Silva</b>, exclusiva para quem entra no Começo do Zero. É aqui que o manual vira ação — e onde você aprende a dar os primeiros passos do jeito <b style="color:var(--road)">certo</b>, sem desperdiçar tempo.</p>
+          <div class="bonus-list">
+            <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Como usar as <b>4 ferramentas</b> do jeito certo, na ordem certa</div>
+            <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> O caminho real até a aprovação na PRF, <b>sem romantismo</b></div>
+            <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Os erros de largada que <b>fazem o iniciante perder meses</b></div>
+            <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Tira-dúvidas <b>ao vivo</b>, direto com o Delegado</div>
+          </div>
+          <p style="margin-top:1.3em;font-size:1rem;color:#fff"><b>Esse bônus sozinho já justifica a entrada</b> — é ele que garante que você não vai engavetar o material e vai realmente sair do lugar.</p>
+        </div>
+        <div class="bonus-aside">
+          <div class="ic-live"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m10 8 6 4-6 4V8Z" fill="currentColor"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/></svg></div>
+          <div class="live"><span class="pulse"></span> Aula ao vivo</div>
+          <b>Turma ao vivo e exclusiva</b>
+          <p>Acontece ao vivo, só para quem tem o Começo do Zero. Assim que você entrar, recebe no e-mail o acesso e a data da sua turma.</p>
+          <div class="val">Valor real do bônus: <b>R$ 97</b><br><span style="font-size:.78rem">incluso gratuitamente hoje</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROOF GALLERY -->
+    <div class="gallery reveal d1">
+      <div class="gphoto g-main"><img src="assets/alunos.jpg" alt="Centenas de alunos do Delegado Fábio Silva reunidos num evento presencial"><div class="cap">Centenas de alunos que confiaram no método</div></div>
+      <div class="gphoto g-sm"><img src="assets/aprovados-prf.jpg" alt="Delegado Fábio Silva ao lado de dois aprovados na PRF fardados, em frente à UniPRF"><div class="cap">Aprovados na PRF</div></div>
+      <div class="gphoto g-sm"><img src="assets/aprovado-abraco.jpg" alt="Delegado Fábio Silva abraçando um aluno aprovado na PRF"><div class="cap">Mais um sonho realizado</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="sec offer" id="oferta">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow road">Sua porta de entrada</span>
+      <h2>Tudo isso por <span class="kicker-alto">menos que um lanche</span></h2>
+      <p>Acesso imediato e vitalício. No seu ritmo, no seu dispositivo.</p>
+    </div>
+    <div class="offer-card reveal">
+      <span class="offer-badge">Começo do Zero + Aula ao Vivo</span>
+      <div class="stack">
+        <div class="si"><span>O Mapa do Jogo do Concurso PRF</span><span class="v"><s>R$ 27</s></span></div>
+        <div class="si"><span>O Edital Anotado</span><span class="v"><s>R$ 24</s></span></div>
+        <div class="si"><span>O Glossário que Destrava</span><span class="v"><s>R$ 19</s></span></div>
+        <div class="si"><span>Seus Próximos 7 Dias</span><span class="v"><s>R$ 17</s></span></div>
+        <div class="si"><span>Micro-aulas com o Delegado Fábio</span><span class="v"><s>R$ 10</s></span></div>
+        <div class="si star"><span>🎁 Aula Prática AO VIVO com o Delegado</span><span class="v">incluso</span></div>
+      </div>
+      <div class="stack-total">Valor real do kit completo</div>
+      <div class="price-old"><s>R$ 97</s></div>
+      <div class="price" data-price><span class="cur">R$</span>19</div>
+      <div class="price-sub">pagamento único · acesso imediato e vitalício</div>
+      <!-- CHECKOUT: troque o href para o link da Hubla desta variante (data-checkout) -->
+      <a href="#" data-checkout class="btn btn-primary btn-lg">Quero entender o jogo agora →</a>
+      <div class="pay-note">🔒 Compra 100% segura · 🔁 Garantia de 7 dias · Acesso na hora</div>
+    </div>
+    <div class="guarantee reveal d2">
+      <span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><b>Garantia incondicional · 7 dias</b><br>Acesse, leia, use as ferramentas. Se em 7 dias você sentir que não te ajudou a enxergar o jogo com mais clareza, é só pedir: devolvemos 100%, sem perguntas. O risco é todo nosso.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE (Elite seeding) -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="bridge reveal">
+      <span class="eyebrow on-dark">O passo que separa quem passa de quem fica eterno iniciante</span>
+      <h3>Você vai entender o jogo. Aí falta o plano.</h3>
+      <p>Entender as regras é metade do caminho. A outra metade é ter alguém que transforme tudo isso num plano de estudos sob medida: o que cai mais, por onde começar, quanto tempo dar a cada matéria. É exatamente isso que o <b>Delegado Fábio Silva</b> mostra na sua aula ao vivo. Quem entra no Começo do Zero garante o lugar.</p>
+      <a href="#bonus" class="btn btn-bridge">Quero meu lugar na aula →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Ainda com alguma dúvida?</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Nunca fiz concurso na vida. Esse material serve mesmo pra mim? <span class="pl">+</span></summary><div class="ans">Serve <b>principalmente</b> pra você. Ele foi feito do zero, sem assumir que você sabe qualquer coisa. É o ponto de partida ideal antes de montar qualquer plano de estudos.</div></details>
+      <details><summary>Já tenho uma certa idade. Ainda vale começar? <span class="pl">+</span></summary><div class="ans">Vale. A maioria das pessoas que se preparam para a PRF está entre <b>35 e 55 anos</b> — você está acompanhado, não atrasado. O manual te mostra o caminho real, sem romantismo e sem desânimo.</div></details>
+      <details><summary>É um curso longo? Vou ter que assistir horas de vídeo? <span class="pl">+</span></summary><div class="ans">Não. São <b>ferramentas práticas e visuais</b>, com micro-aulas curtas de apoio. A proposta é que em uma tarde você já entenda o jogo inteiro.</div></details>
+      <details><summary>Esse material monta meu plano de estudos? <span class="pl">+</span></summary><div class="ans">Não — e isso é de propósito. O Começo do Zero te faz <b>entender o concurso</b>. Montar o plano (o que estudar, em que ordem, por quanto tempo) é o passo seguinte, que o Delegado Fábio mostra na aula ao vivo.</div></details>
+      <details><summary>O conteúdo é baseado em qual edital? <span class="pl">+</span></summary><div class="ans">No edital da PRF de <b>2021 (CEBRASPE)</b>, o último realizado, usado como referência para você entender etapas, requisitos e carreira. É material de orientação ao iniciante, não previsão de edital futuro.</div></details>
+      <details><summary>Como recebo o material? <span class="pl">+</span></summary><div class="ans">Acesso <b>imediato e vitalício</b> após a compra, direto na sua área de membros. Estude no computador ou no celular, no seu ritmo. A data da sua turma da aula ao vivo chega por e-mail.</div></details>
+      <details><summary>E se eu não gostar? <span class="pl">+</span></summary><div class="ans">Você tem <b>7 dias de garantia incondicional</b>. Não te ajudou, devolvemos 100% do valor, sem perguntas.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap final-inner reveal">
+    <span class="eyebrow">A decisão é sua</span>
+    <h2>O jogo da PRF tem regras.<br>Comece <span class="kicker-road">conhecendo elas.</span></h2>
+    <p>Em uma tarde, do edital à farda — você vai enxergar o caminho inteiro pela primeira vez. E leva junto a aula ao vivo com o Delegado.</p>
+    <a href="#" data-checkout class="btn btn-primary btn-lg">Quero entender o jogo agora →</a>
+    <div style="margin-top:1em;font-size:.86rem;color:#9fb2c0">de R$ 97 por R$ 19 · acesso imediato · garantia de 7 dias</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand">
+        <span class="selo-prf mark">PRF</span>
+        <div class="bt">Começo do Zero<small>Manual do concurseiro iniciante</small></div>
+      </div>
+      <a href="#oferta" data-checkout class="btn btn-slate">Quero entender o jogo</a>
+    </div>
+    <p class="foot-sig" style="margin-top:22px">Sou Concurseiro <span class="amp">&</span> Vou Passar</p>
+    <p class="foot-legal">Começo do Zero — Manual do Concurseiro Iniciante é um material de orientação ao iniciante da plataforma Sou Concurseiro e Vou Passar. Base de referência: Edital PRF nº 1/2021 (CEBRASPE) — não é previsão de edital futuro. Os resultados dependem do empenho e da dedicação individual de cada estudante. Este material não tem vínculo com a Polícia Rodoviária Federal nem com qualquer banca organizadora. © 2026 — Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sp"><s>R$ 97</s> <b>R$ 19</b> <span>acesso imediato</span></div>
+  <a href="#" data-checkout class="btn btn-primary">Quero agora →</a>
+</div>
+
+<script>
+// nav scroll state + sticky cta
+const nav=document.getElementById('nav');
+const sticky=document.getElementById('stickyCta');
+const offer=document.getElementById('oferta');
+addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',scrollY>20);
+  // mostra a barra sticky depois do hero e some quando a oferta aparece
+  const showAfter=scrollY>560;
+  let pastOffer=false;
+  if(offer){const r=offer.getBoundingClientRect();pastOffer=r.top<innerHeight&&r.bottom>0;}
+  sticky.classList.toggle('on',showAfter&&!pastOffer);
+},{passive:true});
+
+// reveal on scroll
+const animate=(el)=>el.classList.add('in');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reveals=document.querySelectorAll('.reveal');
+if(reduce){reveals.forEach(animate);}
+else{
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){animate(e.target);io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(el=>io.observe(el));
+  const revealInView=()=>{const h=innerHeight||800;reveals.forEach(el=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<h*1.05){animate(el);io.unobserve(el)}})};
+  revealInView();
+  addEventListener('load',()=>{revealInView();setTimeout(revealInView,150)});
+}
+</script>
+</body>
+</html>
